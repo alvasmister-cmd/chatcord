@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c12">
+<title>ChatCord</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%23ff4fa3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='10' fill='url(%23g)'/%3E%3Cpath d='M9 11h14v9h-8l-4 3v-3H9z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="auth">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-bg"></div>
+  <div class="auth-card">
+    <div class="logo"><div class="mark" data-i="logo"></div><h1>ChatCord</h1></div>
+    <div class="sub">צ'אט, שיחות, וידאו ושיתוף מסך עם החברים</div>
+    <div class="seg"><button id="tLogin" class="on">התחברות</button><button id="tReg">הרשמה</button></div>
+    <form id="authForm">
+      <label class="l">שם משתמש</label>
+      <input class="field" id="aUser" autocomplete="username" maxlength="20" required>
+      <label class="l">סיסמה</label>
+      <input class="field" id="aPass" type="password" autocomplete="current-password" required>
+      <div id="pass2wrap" class="hidden"><label class="l">סיסמה שוב</label><input class="field" id="aPass2" type="password" autocomplete="new-password"></div>
+      <div class="err" id="aErr"></div>
+      <button class="btn full" id="aBtn">כניסה</button>
+    </form>
+    <div class="noemail"><span data-i="shield"></span> בלי אימייל ובלי טלפון. רק לא לשכוח את הסיסמה!</div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <nav id="rail"></nav>
+  <aside id="side">
+    <div id="sideHead"></div>
+    <div id="sideList"></div>
+    <div id="callBar" class="hidden">
+      <div class="row1">
+        <div style="flex:1;min-width:0"><div class="vt"><span data-i="signal"></span> מחובר/ת לשיחה</div><div class="vs" id="cbName"></div></div>
+        <button class="ibtn" id="cbLeave" title="ניתוק" style="color:var(--red)" data-i="hangup"></button>
+      </div>
+      <div class="row2">
+        <button id="cbCam" title="מצלמה" data-i="video"></button>
+        <button id="cbScreen" title="שיתוף מסך" data-i="screen"></button>
+      </div>
+    </div>
+    <div id="meBar">
+      <div class="who" id="meWho" title="הפרופיל שלי"><div class="av" id="meAv"></div><div style="min-width:0"><div class="nm" id="meName"></div><div class="st" id="meSt"></div></div></div>
+      <button class="ibtn" id="muteBtn" title="מיקרופון"></button>
+      <button class="ibtn" id="deafBtn" title="שמע"></button>
+      <button class="ibtn" id="setBtn" title="הגדרות" data-i="settings"></button>
+    </div>
+  </aside>
+  <main id="main">
+    <div id="head"></div>
+    <div id="body">
+      <div id="stage" class="hidden"></div>
+      <div id="friends" class="hidden"></div>
+      <div id="chat" class="hidden">
+        <div id="msgs"></div>
+        <div id="typing"></div>
+        <div id="composer" style="position:relative">
+          <div id="replyBar" class="hidden"></div>
+          <div id="pending" class="hidden"></div>
+          <form id="sendForm">
+            <button type="button" class="cbtn" id="attachBtn" title="צירוף קובץ / תמונה" data-i="plusCircle"></button>
+            <textarea id="input" rows="1" maxlength="2000"></textarea>
+            <button type="button" class="cbtn" id="emojiBtn" title="אימוג'י" data-i="smile"></button>
+            <button type="submit" class="cbtn" id="sendBtn" title="שליחה" data-i="send"></button>
+          </form>
+          <input type="file" id="fileInput" multiple class="hidden">
+        </div>
+      </div>
+    </div>
+  </main>
+  <aside id="members"></aside>
+</div>
+<div id="audios" class="hidden"></div>
+<div id="toast"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
